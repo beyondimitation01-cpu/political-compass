@@ -30,6 +30,7 @@ import { Route as RegionsRouteImport } from './routes/regions'
 import { Route as RelationshipsRouteImport } from './routes/relationships'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as ServicesRouteImport } from './routes/services'
 import { Route as FigureSlugRouteImport } from './routes/figure/$slug'
 import { Route as ApiPublicDeployProbeRouteImport } from './routes/api/public/deploy-probe'
 import { Route as ApiPublicExtensionProofRouteImport } from './routes/api/public/extension-proof'
@@ -150,6 +151,11 @@ const SearchRoute = SearchRouteImport.update({
   path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FigureSlugRoute = FigureSlugRouteImport.update({
   id: '/figure/$slug',
   path: '/figure/$slug',
@@ -248,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/relationships': typeof RelationshipsRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -285,6 +292,7 @@ export interface FileRoutesByTo {
   '/relationships': typeof RelationshipsRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -323,6 +331,7 @@ export interface FileRoutesById {
   '/relationships': typeof RelationshipsRoute
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
+  '/services': typeof ServicesRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -362,6 +371,7 @@ export interface FileRouteTypes {
     | '/relationships'
     | '/saved'
     | '/search'
+    | '/services'
     | '/figure/$slug'
     | '/api/public/deploy-probe'
     | '/api/public/extension-proof'
@@ -399,6 +409,7 @@ export interface FileRouteTypes {
     | '/relationships'
     | '/saved'
     | '/search'
+    | '/services'
     | '/figure/$slug'
     | '/api/public/deploy-probe'
     | '/api/public/extension-proof'
@@ -436,6 +447,7 @@ export interface FileRouteTypes {
     | '/relationships'
     | '/saved'
     | '/search'
+    | '/services'
     | '/figure/$slug'
     | '/api/public/deploy-probe'
     | '/api/public/extension-proof'
@@ -474,6 +486,7 @@ export interface RootRouteChildren {
   RelationshipsRoute: typeof RelationshipsRoute
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
+  ServicesRoute: typeof ServicesRoute
   FigureSlugRoute: typeof FigureSlugRoute
   ApiPublicDeployProbeRoute: typeof ApiPublicDeployProbeRoute
   ApiPublicExtensionProofRoute: typeof ApiPublicExtensionProofRoute
@@ -639,6 +652,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/figure/$slug': {
       id: '/figure/$slug'
       path: '/figure/$slug'
@@ -762,6 +782,7 @@ const rootRouteChildren: RootRouteChildren = {
   RelationshipsRoute: RelationshipsRoute,
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
+  ServicesRoute: ServicesRoute,
   FigureSlugRoute: FigureSlugRoute,
   ApiPublicDeployProbeRoute: ApiPublicDeployProbeRoute,
   ApiPublicExtensionProofRoute: ApiPublicExtensionProofRoute,
