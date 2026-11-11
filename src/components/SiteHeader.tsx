@@ -24,6 +24,7 @@ const primaryNav = [
   { to: "/policy-records", label: "Voting & Policy Records" },
   { to: "/relationships", label: "Political Connections" },
   { to: "/compare", label: "Compare" },
+  { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
   { to: "/complaints", label: "Complaints" },
