@@ -31,6 +31,7 @@ import { Route as RelationshipsRouteImport } from './routes/relationships'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as TextEditTestRouteImport } from './routes/text-edit-test'
 import { Route as FigureSlugRouteImport } from './routes/figure/$slug'
 import { Route as ApiPublicDeployProbeRouteImport } from './routes/api/public/deploy-probe'
 import { Route as ApiPublicExtensionProofRouteImport } from './routes/api/public/extension-proof'
@@ -46,16 +47,10 @@ import { Route as ApiPublicFeedbackCountRouteImport } from './routes/api/public/
 import { Route as ApiPublicFeedbackSubmitRouteImport } from './routes/api/public/feedback/submit'
 import { Route as ApiPublicOpsRunMigrationsRouteImport } from './routes/api/public/ops/run-migrations'
 import { Route as ApiPublicOpsSeedMigrationsRouteImport } from './routes/api/public/ops/seed-migrations'
-import { Route as TextEditTestRouteImport } from './routes/text-edit-test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TextEditTestRoute = TextEditTestRouteImport.update({
-  id: '/text-edit-test',
-  path: '/text-edit-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -163,6 +158,11 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TextEditTestRoute = TextEditTestRouteImport.update({
+  id: '/text-edit-test',
+  path: '/text-edit-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FigureSlugRoute = FigureSlugRouteImport.update({
   id: '/figure/$slug',
   path: '/figure/$slug',
@@ -267,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/services': typeof ServicesRoute
+  '/text-edit-test': typeof TextEditTestRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -282,7 +283,6 @@ export interface FileRoutesByFullPath {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
-  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -307,6 +307,7 @@ export interface FileRoutesByTo {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/services': typeof ServicesRoute
+  '/text-edit-test': typeof TextEditTestRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -322,7 +323,6 @@ export interface FileRoutesByTo {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
-  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -348,6 +348,7 @@ export interface FileRoutesById {
   '/saved': typeof SavedRoute
   '/search': typeof SearchRoute
   '/services': typeof ServicesRoute
+  '/text-edit-test': typeof TextEditTestRoute
   '/figure/$slug': typeof FigureSlugRoute
   '/api/public/deploy-probe': typeof ApiPublicDeployProbeRoute
   '/api/public/extension-proof': typeof ApiPublicExtensionProofRoute
@@ -363,89 +364,10 @@ export interface FileRoutesById {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
-  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/' | '/text-edit-test'
-    | '/about'
-    | '/admin'
-    | '/auth'
-    | '/compare'
-    | '/complaints'
-    | '/contact'
-    | '/countries'
-    | '/dashboard'
-    | '/feedback'
-    | '/leaders'
-    | '/news'
-    | '/notifications'
-    | '/parties'
-    | '/policy-records'
-    | '/profile'
-    | '/quotes'
-    | '/regions'
-    | '/relationships'
-    | '/saved'
-    | '/search'
-    | '/services'
-    | '/figure/$slug'
-    | '/api/public/deploy-probe'
-    | '/api/public/extension-proof'
-    | '/api/public/ping'
-    | '/api/public/pingo'
-    | '/api/public/piog'
-    | '/api/public/test-deploy'
-    | '/api/public/complaints/count'
-    | '/api/public/complaints/recent'
-    | '/api/public/complaints/submit'
-    | '/api/public/contact/submit'
-    | '/api/public/feedback/count'
-    | '/api/public/feedback/submit'
-    | '/api/public/ops/run-migrations'
-    | '/api/public/ops/seed-migrations'
-  fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/' | '/text-edit-test'
-    | '/about'
-    | '/admin'
-    | '/auth'
-    | '/compare'
-    | '/complaints'
-    | '/contact'
-    | '/countries'
-    | '/dashboard'
-    | '/feedback'
-    | '/leaders'
-    | '/news'
-    | '/notifications'
-    | '/parties'
-    | '/policy-records'
-    | '/profile'
-    | '/quotes'
-    | '/regions'
-    | '/relationships'
-    | '/saved'
-    | '/search'
-    | '/services'
-    | '/figure/$slug'
-    | '/api/public/deploy-probe'
-    | '/api/public/extension-proof'
-    | '/api/public/ping'
-    | '/api/public/pingo'
-    | '/api/public/piog'
-    | '/api/public/test-deploy'
-    | '/api/public/complaints/count'
-    | '/api/public/complaints/recent'
-    | '/api/public/complaints/submit'
-    | '/api/public/contact/submit'
-    | '/api/public/feedback/count'
-    | '/api/public/feedback/submit'
-    | '/api/public/ops/run-migrations'
-    | '/api/public/ops/seed-migrations'
-  id:
-    | '__root__' | '/text-edit-test'
     | '/'
     | '/about'
     | '/admin'
@@ -468,6 +390,87 @@ export interface FileRouteTypes {
     | '/saved'
     | '/search'
     | '/services'
+    | '/text-edit-test'
+    | '/figure/$slug'
+    | '/api/public/deploy-probe'
+    | '/api/public/extension-proof'
+    | '/api/public/ping'
+    | '/api/public/pingo'
+    | '/api/public/piog'
+    | '/api/public/test-deploy'
+    | '/api/public/complaints/count'
+    | '/api/public/complaints/recent'
+    | '/api/public/complaints/submit'
+    | '/api/public/contact/submit'
+    | '/api/public/feedback/count'
+    | '/api/public/feedback/submit'
+    | '/api/public/ops/run-migrations'
+    | '/api/public/ops/seed-migrations'
+  fileRoutesByTo: FileRoutesByTo
+  to:
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/auth'
+    | '/compare'
+    | '/complaints'
+    | '/contact'
+    | '/countries'
+    | '/dashboard'
+    | '/feedback'
+    | '/leaders'
+    | '/news'
+    | '/notifications'
+    | '/parties'
+    | '/policy-records'
+    | '/profile'
+    | '/quotes'
+    | '/regions'
+    | '/relationships'
+    | '/saved'
+    | '/search'
+    | '/services'
+    | '/text-edit-test'
+    | '/figure/$slug'
+    | '/api/public/deploy-probe'
+    | '/api/public/extension-proof'
+    | '/api/public/ping'
+    | '/api/public/pingo'
+    | '/api/public/piog'
+    | '/api/public/test-deploy'
+    | '/api/public/complaints/count'
+    | '/api/public/complaints/recent'
+    | '/api/public/complaints/submit'
+    | '/api/public/contact/submit'
+    | '/api/public/feedback/count'
+    | '/api/public/feedback/submit'
+    | '/api/public/ops/run-migrations'
+    | '/api/public/ops/seed-migrations'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/admin'
+    | '/auth'
+    | '/compare'
+    | '/complaints'
+    | '/contact'
+    | '/countries'
+    | '/dashboard'
+    | '/feedback'
+    | '/leaders'
+    | '/news'
+    | '/notifications'
+    | '/parties'
+    | '/policy-records'
+    | '/profile'
+    | '/quotes'
+    | '/regions'
+    | '/relationships'
+    | '/saved'
+    | '/search'
+    | '/services'
+    | '/text-edit-test'
     | '/figure/$slug'
     | '/api/public/deploy-probe'
     | '/api/public/extension-proof'
@@ -508,6 +511,7 @@ export interface RootRouteChildren {
   SavedRoute: typeof SavedRoute
   SearchRoute: typeof SearchRoute
   ServicesRoute: typeof ServicesRoute
+  TextEditTestRoute: typeof TextEditTestRoute
   FigureSlugRoute: typeof FigureSlugRoute
   ApiPublicDeployProbeRoute: typeof ApiPublicDeployProbeRoute
   ApiPublicExtensionProofRoute: typeof ApiPublicExtensionProofRoute
@@ -523,7 +527,6 @@ export interface RootRouteChildren {
   ApiPublicFeedbackSubmitRoute: typeof ApiPublicFeedbackSubmitRoute
   ApiPublicOpsRunMigrationsRoute: typeof ApiPublicOpsRunMigrationsRoute
   ApiPublicOpsSeedMigrationsRoute: typeof ApiPublicOpsSeedMigrationsRoute
-  TextEditTestRoute: typeof TextEditTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -682,6 +685,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/text-edit-test': {
+      id: '/text-edit-test'
+      path: '/text-edit-test'
+      fullPath: '/text-edit-test'
+      preLoaderRoute: typeof TextEditTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/figure/$slug': {
       id: '/figure/$slug'
       path: '/figure/$slug'
@@ -787,13 +797,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOpsSeedMigrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/text-edit-test': {
-      id: '/text-edit-test'
-      path: '/text-edit-test'
-      fullPath: '/text-edit-test'
-      preLoaderRoute: typeof TextEditTestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -820,6 +823,7 @@ const rootRouteChildren: RootRouteChildren = {
   SavedRoute: SavedRoute,
   SearchRoute: SearchRoute,
   ServicesRoute: ServicesRoute,
+  TextEditTestRoute: TextEditTestRoute,
   FigureSlugRoute: FigureSlugRoute,
   ApiPublicDeployProbeRoute: ApiPublicDeployProbeRoute,
   ApiPublicExtensionProofRoute: ApiPublicExtensionProofRoute,
@@ -835,7 +839,6 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedbackSubmitRoute: ApiPublicFeedbackSubmitRoute,
   ApiPublicOpsRunMigrationsRoute: ApiPublicOpsRunMigrationsRoute,
   ApiPublicOpsSeedMigrationsRoute: ApiPublicOpsSeedMigrationsRoute,
-  TextEditTestRoute: TextEditTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
