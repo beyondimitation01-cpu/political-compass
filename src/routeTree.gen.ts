@@ -46,10 +46,16 @@ import { Route as ApiPublicFeedbackCountRouteImport } from './routes/api/public/
 import { Route as ApiPublicFeedbackSubmitRouteImport } from './routes/api/public/feedback/submit'
 import { Route as ApiPublicOpsRunMigrationsRouteImport } from './routes/api/public/ops/run-migrations'
 import { Route as ApiPublicOpsSeedMigrationsRouteImport } from './routes/api/public/ops/seed-migrations'
+import { Route as TextEditTestRouteImport } from './routes/text-edit-test'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TextEditTestRoute = TextEditTestRouteImport.update({
+  id: '/text-edit-test',
+  path: '/text-edit-test',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -276,6 +282,7 @@ export interface FileRoutesByFullPath {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -315,6 +322,7 @@ export interface FileRoutesByTo {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -355,11 +363,12 @@ export interface FileRoutesById {
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
   '/api/public/ops/seed-migrations': typeof ApiPublicOpsSeedMigrationsRoute
+  '/text-edit-test': typeof TextEditTestRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
+    | '/' | '/text-edit-test'
     | '/about'
     | '/admin'
     | '/auth'
@@ -398,7 +407,7 @@ export interface FileRouteTypes {
     | '/api/public/ops/seed-migrations'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
+    | '/' | '/text-edit-test'
     | '/about'
     | '/admin'
     | '/auth'
@@ -436,7 +445,7 @@ export interface FileRouteTypes {
     | '/api/public/ops/run-migrations'
     | '/api/public/ops/seed-migrations'
   id:
-    | '__root__'
+    | '__root__' | '/text-edit-test'
     | '/'
     | '/about'
     | '/admin'
@@ -514,6 +523,7 @@ export interface RootRouteChildren {
   ApiPublicFeedbackSubmitRoute: typeof ApiPublicFeedbackSubmitRoute
   ApiPublicOpsRunMigrationsRoute: typeof ApiPublicOpsRunMigrationsRoute
   ApiPublicOpsSeedMigrationsRoute: typeof ApiPublicOpsSeedMigrationsRoute
+  TextEditTestRoute: typeof TextEditTestRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -777,6 +787,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicOpsSeedMigrationsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/text-edit-test': {
+      id: '/text-edit-test'
+      path: '/text-edit-test'
+      fullPath: '/text-edit-test'
+      preLoaderRoute: typeof TextEditTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -818,6 +835,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicFeedbackSubmitRoute: ApiPublicFeedbackSubmitRoute,
   ApiPublicOpsRunMigrationsRoute: ApiPublicOpsRunMigrationsRoute,
   ApiPublicOpsSeedMigrationsRoute: ApiPublicOpsSeedMigrationsRoute,
+  TextEditTestRoute: TextEditTestRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
