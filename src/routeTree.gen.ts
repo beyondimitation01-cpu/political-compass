@@ -41,6 +41,7 @@ import { Route as ApiPublicTestDeployRouteImport } from './routes/api/public/tes
 import { Route as ApiPublicComplaintsCountRouteImport } from './routes/api/public/complaints/count'
 import { Route as ApiPublicComplaintsRecentRouteImport } from './routes/api/public/complaints/recent'
 import { Route as ApiPublicComplaintsSubmitRouteImport } from './routes/api/public/complaints/submit'
+import { Route as ApiPublicContactSubmitRouteImport } from './routes/api/public/contact/submit'
 import { Route as ApiPublicFeedbackCountRouteImport } from './routes/api/public/feedback/count'
 import { Route as ApiPublicFeedbackSubmitRouteImport } from './routes/api/public/feedback/submit'
 import { Route as ApiPublicOpsRunMigrationsRouteImport } from './routes/api/public/ops/run-migrations'
@@ -209,6 +210,11 @@ const ApiPublicComplaintsSubmitRoute =
     path: '/api/public/complaints/submit',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicContactSubmitRoute = ApiPublicContactSubmitRouteImport.update({
+  id: '/api/public/contact/submit',
+  path: '/api/public/contact/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicFeedbackCountRoute = ApiPublicFeedbackCountRouteImport.update({
   id: '/api/public/feedback/count',
   path: '/api/public/feedback/count',
@@ -265,6 +271,7 @@ export interface FileRoutesByFullPath {
   '/api/public/complaints/count': typeof ApiPublicComplaintsCountRoute
   '/api/public/complaints/recent': typeof ApiPublicComplaintsRecentRoute
   '/api/public/complaints/submit': typeof ApiPublicComplaintsSubmitRoute
+  '/api/public/contact/submit': typeof ApiPublicContactSubmitRoute
   '/api/public/feedback/count': typeof ApiPublicFeedbackCountRoute
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
@@ -303,6 +310,7 @@ export interface FileRoutesByTo {
   '/api/public/complaints/count': typeof ApiPublicComplaintsCountRoute
   '/api/public/complaints/recent': typeof ApiPublicComplaintsRecentRoute
   '/api/public/complaints/submit': typeof ApiPublicComplaintsSubmitRoute
+  '/api/public/contact/submit': typeof ApiPublicContactSubmitRoute
   '/api/public/feedback/count': typeof ApiPublicFeedbackCountRoute
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
@@ -342,6 +350,7 @@ export interface FileRoutesById {
   '/api/public/complaints/count': typeof ApiPublicComplaintsCountRoute
   '/api/public/complaints/recent': typeof ApiPublicComplaintsRecentRoute
   '/api/public/complaints/submit': typeof ApiPublicComplaintsSubmitRoute
+  '/api/public/contact/submit': typeof ApiPublicContactSubmitRoute
   '/api/public/feedback/count': typeof ApiPublicFeedbackCountRoute
   '/api/public/feedback/submit': typeof ApiPublicFeedbackSubmitRoute
   '/api/public/ops/run-migrations': typeof ApiPublicOpsRunMigrationsRoute
@@ -382,6 +391,7 @@ export interface FileRouteTypes {
     | '/api/public/complaints/count'
     | '/api/public/complaints/recent'
     | '/api/public/complaints/submit'
+    | '/api/public/contact/submit'
     | '/api/public/feedback/count'
     | '/api/public/feedback/submit'
     | '/api/public/ops/run-migrations'
@@ -420,6 +430,7 @@ export interface FileRouteTypes {
     | '/api/public/complaints/count'
     | '/api/public/complaints/recent'
     | '/api/public/complaints/submit'
+    | '/api/public/contact/submit'
     | '/api/public/feedback/count'
     | '/api/public/feedback/submit'
     | '/api/public/ops/run-migrations'
@@ -458,6 +469,7 @@ export interface FileRouteTypes {
     | '/api/public/complaints/count'
     | '/api/public/complaints/recent'
     | '/api/public/complaints/submit'
+    | '/api/public/contact/submit'
     | '/api/public/feedback/count'
     | '/api/public/feedback/submit'
     | '/api/public/ops/run-migrations'
@@ -497,6 +509,7 @@ export interface RootRouteChildren {
   ApiPublicComplaintsCountRoute: typeof ApiPublicComplaintsCountRoute
   ApiPublicComplaintsRecentRoute: typeof ApiPublicComplaintsRecentRoute
   ApiPublicComplaintsSubmitRoute: typeof ApiPublicComplaintsSubmitRoute
+  ApiPublicContactSubmitRoute: typeof ApiPublicContactSubmitRoute
   ApiPublicFeedbackCountRoute: typeof ApiPublicFeedbackCountRoute
   ApiPublicFeedbackSubmitRoute: typeof ApiPublicFeedbackSubmitRoute
   ApiPublicOpsRunMigrationsRoute: typeof ApiPublicOpsRunMigrationsRoute
@@ -729,6 +742,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicComplaintsSubmitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/contact/submit': {
+      id: '/api/public/contact/submit'
+      path: '/api/public/contact/submit'
+      fullPath: '/api/public/contact/submit'
+      preLoaderRoute: typeof ApiPublicContactSubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/feedback/count': {
       id: '/api/public/feedback/count'
       path: '/api/public/feedback/count'
@@ -793,6 +813,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicComplaintsCountRoute: ApiPublicComplaintsCountRoute,
   ApiPublicComplaintsRecentRoute: ApiPublicComplaintsRecentRoute,
   ApiPublicComplaintsSubmitRoute: ApiPublicComplaintsSubmitRoute,
+  ApiPublicContactSubmitRoute: ApiPublicContactSubmitRoute,
   ApiPublicFeedbackCountRoute: ApiPublicFeedbackCountRoute,
   ApiPublicFeedbackSubmitRoute: ApiPublicFeedbackSubmitRoute,
   ApiPublicOpsRunMigrationsRoute: ApiPublicOpsRunMigrationsRoute,
